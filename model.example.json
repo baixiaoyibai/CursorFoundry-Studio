@@ -1,0 +1,6 @@
+{
+  "provider": "codex",
+  "base": "https://api.openai.com/v1",
+  "model": "",
+  "attempts": 2
+}
