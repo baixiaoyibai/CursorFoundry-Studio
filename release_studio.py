@@ -19,7 +19,10 @@ def main():
         for file in assets:args+=['--add-data',file+os.pathsep+'.']
         subprocess.run(args+['studio.py'],cwd=work,check=True)
         shutil.copyfile(ROOT/'quickstart.txt',app/'使用说明.txt')
+        shutil.copyfile(ROOT/'LICENSE',app/'LICENSE.txt')
         licenses=app/'_internal'/'notices';licenses.mkdir()
+        for notice in (Path(sys.base_prefix)/'tcl').glob('*/license.terms'):
+            shutil.copyfile(notice,licenses/(notice.parent.name+'-license.terms'))
         shutil.copyfile(Path(sys.base_prefix)/'LICENSE.txt',licenses/'Python.txt')
         for name in ('numpy','pillow','requests','certifi','charset-normalizer','idna','opencv-python-headless','urllib3','pyinstaller','packaging'):
             dist=meta.distribution(name)

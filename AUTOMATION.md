@@ -4,7 +4,7 @@
 
 ## 直接使用
 
-1. 源码用户请先按下文准备环境，再双击 `Studio.cmd`。若自行打包便携版，完整解压后双击 **CursorFoundry.exe**。
+1. 源码用户请先按下文准备环境，再双击 `Studio.cmd`。使用 [GitHub Releases](https://github.com/baixiaoyibai/CursorFoundry-Studio/releases) 提供的 Windows x64 便携包时，完整解压后双击 **CursorFoundry.exe**。
 2. 默认选 Codex，已用 ChatGPT 登录时模型名可留空。也可以选兼容图生图接口。制作模式三个选项直接可见，每次开始前任选一项：全动态（17 动态）、部分动态（后台工作、忙碌动态，其余 15 个静态）、全静态（17 静态）。首次默认部分动态，以后记住上次开始制作时选的模式。切换选项只更新数量与请求预估，不会直接调用模型。
 3. 选单张有权处理的 PNG、JPG、WebP 或 BMP，点「开始制作」。图像会发送到选定的模型服务。生成后自动切图、去底、定位、合成、编码、模拟安装和卸载、校验、打包；不需要手工搬图或逐步批准。
 4. 完成后「预览成品」可在浏览器本地试用；「打开成品文件夹」定位到 `%LOCALAPPDATA%\CursorFoundry\Studio\jobs\<本次任务>\release`。只分发该文件夹内的两个 EXE，或 release 目录旁的 `CursorFoundry.zip`。不要发送整个 jobs 目录。

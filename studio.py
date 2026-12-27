@@ -33,7 +33,7 @@ class Output:
 class Studio:
     def __init__(self,root,pref=PREF):
         self.root=root;self.pref=pref;self.q=queue.Queue();self.path=None;self.busy=False;self.result=None
-        c=load_options(pref);root.title('CursorFoundry  /  指针工坊');root.configure(bg='#f5f4ee');root.minsize(740,530)
+        c=load_options(pref);root.title('CursorFoundry  /  指针工坊  v0.1.0-beta.1');root.configure(bg='#f5f4ee');root.minsize(740,530)
         root.protocol('WM_DELETE_WINDOW',self.close);root.columnconfigure(0,weight=1);root.rowconfigure(1,weight=1)
         style=ttk.Style(root);style.theme_use('clam');style.configure('.',font=('Microsoft YaHei UI',10),background='#f5f4ee',foreground='#162039')
         style.configure('TButton',padding=(12,9));style.configure('Main.TButton',background='#126457',foreground='white',font=('Microsoft YaHei UI',11,'bold'))

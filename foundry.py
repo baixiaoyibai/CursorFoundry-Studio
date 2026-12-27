@@ -347,7 +347,7 @@ def render(art,mode,out):
 
 
 EXES=('安装鼠标主题.exe','卸载鼠标主题.exe')
-BUILD_FILES=('Pack.cs','Engine.cs','Forge.cs','App.cs','Tests.cs')
+BUILD_FILES=('Pack.cs','Engine.cs','Forge.cs','App.cs','Tests.cs','LICENSE')
 
 def verify_inputs(folder,mode):
     want={f'{n}-{i}.png' for n in ROLES for i in range(8 if dynamic(n,mode) else 1)}
@@ -361,6 +361,7 @@ def verify_package(zpath,stage):
         if sorted(z.namelist())!=sorted(EXES) or z.testzip():raise ValueError('交付清单不匹配')
         for name in EXES:
             b=z.read(name)
+            if (ROOT/'LICENSE').read_bytes() not in b:raise ValueError('EXE 缺少许可证')
             if not b.startswith(b'MZ') or b!=(stage/name).read_bytes():raise ValueError('EXE 校验失败')
 
 def verify_native(data,moving):
@@ -452,7 +453,7 @@ def package(job,mode,hot):
     log=logpath.read_bytes()
     if any(tag not in log for tag in (b'PASS mock',b'PASS uninstall',b'PASS compact')):raise RuntimeError('缺少回滚测试记录')
     for name,flag,payload in zip(EXES,('INSTALL','RESTORE'),('theme.bin','uninstall.idx')):
-        run(cli+['/target:winexe','/define:'+flag,f'/resource:draft/{mode}/{payload},theme',f'/out:build/{mode}/{name}',*src])
+        run(cli+['/target:winexe','/resource:LICENSE,LICENSE','/define:'+flag,f'/resource:draft/{mode}/{payload},theme',f'/out:build/{mode}/{name}',*src])
     z=work/'delivery.zip'
     with zipfile.ZipFile(z,'x',compression=zipfile.ZIP_DEFLATED) as out:
         for name in EXES:out.writestr(zipfile.ZipInfo(name), (stage/name).read_bytes(),compress_type=zipfile.ZIP_DEFLATED)

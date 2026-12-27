@@ -28,7 +28,7 @@ New-Item -ItemType Directory -Force $stage | Out-Null
 foreach($name in $names){
  $flag=if($name -eq $names[1]){'/define:RESTORE'}else{'/define:INSTALL'}
  $payload=if($name -eq $names[1]){"$dir/uninstall.idx"}else{$bundle}
- Invoke-Compiler /target:winexe $flag "/resource:$payload,theme" "/out:$stage/$name" Pack.cs Engine.cs App.cs
+ Invoke-Compiler /target:winexe '/resource:LICENSE,LICENSE' $flag "/resource:$payload,theme" "/out:$stage/$name" Pack.cs Engine.cs App.cs
 }
 $zip="$PWD/dist/CursorFoundry-$Mode-$($id.Substring(0,12)).zip"
 $stream=[IO.File]::Create($zip)

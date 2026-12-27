@@ -1,4 +1,4 @@
-﻿CursorFoundry 指针工坊 ｜ Windows 10/11 x64 测试版
+﻿CursorFoundry 指针工坊 ｜ Windows 10/11 x64 测试版 v0.1.0-beta.1
 
 要制作皮肤：完整解压到本地文件夹，双击 CursorFoundry.exe。请保留 _internal 文件夹，不必安装 Python 或 PowerShell 7。
 只想用别人做好的皮肤：不用装工坊。解压主题包，双击「安装鼠标主题.exe」看预览并确认。保留对应的「卸载鼠标主题.exe」，卸载恢复 Windows 默认指针，不是之前的自定义方案。换主题前先卸载。

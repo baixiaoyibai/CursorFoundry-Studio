@@ -150,6 +150,8 @@ class PipelineTests(unittest.TestCase):
             f.verify_package(next((base/'dist').glob('*.zip')),folder)
             self.assertLess((folder/f.EXES[1]).stat().st_size,65536)
             self.assertIn(b'PASS compact',r.stdout)
+            for name in f.EXES:
+                self.assertIn((ROOT/'LICENSE').read_bytes(),(folder/name).read_bytes())
 
     def test_reject_invalid_cache(self):
         import foundry as f

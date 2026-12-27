@@ -12,6 +12,12 @@
 
 建议从部分动态开始：仅「后台工作」和「忙碌」会动。每个动态指针由 4 个关键帧插补成 8 帧。每个指针包括 32、48、64 像素三档。
 
+## 下载便携版
+
+[**下载 v0.1.0-beta.1 · Windows x64 ZIP**](https://github.com/baixiaoyibai/CursorFoundry-Studio/releases/download/v0.1.0-beta.1/CursorFoundry-Studio-v0.1.0-beta.1-Windows-x64.zip) · [发布说明和校验值](https://github.com/baixiaoyibai/CursorFoundry-Studio/releases/tag/v0.1.0-beta.1)
+
+完整解压后双击 `CursorFoundry.exe`，请保留同目录的 `_internal`。无需另装 Python 或 PowerShell 7。需要配置下文任选一种生图服务。GitHub 自动提供的 **Source code** 是源码，不是便携版。
+
 ## 从源码启动
 
 下载 **Code → Download ZIP**，完整解压。安装带 Tk 的 [Python 3.11 或更高版本](https://www.python.org/downloads/windows/)，在解压后的项目目录打开 PowerShell，执行：
@@ -47,4 +53,4 @@ py -3 -m venv .venv
 
 ## 许可
 
-当前公开源码供查看，项目许可证待定。第三方依赖、参考图、模型服务和生成内容遵循各自的许可或条款。
+本项目采用 [MIT 许可证](LICENSE)，允许商用、修改及再发布，分发时须保留版权和许可声明。生成的安装器与卸载器已内嵌该声明。第三方依赖、参考图、模型服务和生成内容遵循各自的许可或条款。
